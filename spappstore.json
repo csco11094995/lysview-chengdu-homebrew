@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": "Lysview Chengdu Oil self-use",
+  "discoverable": false,
+  "apps": [
+    {
+      "id": "0x000000B9",
+      "name": "Lysview",
+      "version": "2.1.0-cd2",
+      "versionCode": 16,
+      "summary": "成都油价测试版：四川最高零售价；HTTPS/HTTP 双通路；基于 Lysview v2.1.0，内嵌 AA+ 3.1.0。",
+      "author": "self-use",
+      "url": "packages/0x000000B9-2.1.0-cd2.zip",
+      "size": 2039372,
+      "sha256": "34f5217562d99e179774d05ac1e6df982995461be7b4ce03c71029e41c5b2ac3",
+      "ihu": [
+        "3.2"
+      ],
+      "icon": "images/0x000000B9.png"
+    }
+  ]
+}
