@@ -25,12 +25,11 @@
 
 ## 车机安装
 
-1. 将本仓库发布到公开 HTTPS 地址，例如 GitHub 公开仓库。
-2. 确认仓库根目录能直接看到 `spappstore.json`、`packages/`、`images/`。
-3. 车机打开 Homebrew / SPAppstore。
-4. 进入 **Repositories → Add repository**。
-5. 输入 GitHub 的 `用户名/仓库名` 或完整 HTTPS 地址。
-6. 在 **Apps** 中安装 **Lysview 2.1.0-cd4**。
+1. 本源已发布：`csco11094995/lysview-chengdu-homebrew`（公开仓库，`discoverable=false`，需手动添加）。
+2. 车机打开 Homebrew / SPAppstore。
+3. 进入 **Repositories → Add repository**。
+4. 优先输入 `csco11094995/lysview-chengdu-homebrew`；不识别时输入 `https://github.com/csco11094995/lysview-chengdu-homebrew` 或 raw 索引地址。
+5. 在 **Apps** 中安装 **Lysview 2.1.0-cd4**。
 
 如果车机已经安装过同 PackageID 的 Lysview，Homebrew 可能不会自动接管；可先在 Homebrew 的 Installed 中切换源或卸载旧版，再安装本包。U 盘 VBF 是备用方案，详见 `INSTALL.zh-CN.md`。
 

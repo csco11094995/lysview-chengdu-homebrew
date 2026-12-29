@@ -100,10 +100,17 @@ DG 与 ZZ 不要同时放在同一个 U 盘根目录。车上当前 Homebrew/Gra
 
 ## 5. 方式一：Homebrew 自定义源安装（推荐）
 
-### 5.1 发布源
+### 5.1 已发布的 GitHub 自定义源
 
-1. 将 `lysview-chengdu-homebrew` 文件夹**里面的全部内容**发布到公开 HTTPS 仓库。
-2. 仓库根目录必须直接看到：
+本源已发布到公开 GitHub 仓库：
+
+```text
+csco11094995/lysview-chengdu-homebrew
+https://github.com/csco11094995/lysview-chengdu-homebrew
+https://raw.githubusercontent.com/csco11094995/lysview-chengdu-homebrew/main/spappstore.json
+```
+
+仓库根目录直接包含：
 
 ```text
 spappstore.json
@@ -114,18 +121,19 @@ README.md
 INSTALL.zh-CN.md
 ```
 
-不要在外层再套一层同名文件夹，否则车机可能找不到 `spappstore.json`。
+`discoverable=false` 表示它不会出现在 Homebrew 的 Discover 发现页，但可以手动添加。
 
 ### 5.2 车机添加源
 
-1. 车机打开 Homebrew。
+1. 车机打开 Homebrew / SPAppstore。
 2. 进入 **Repositories**。
 3. 点 **Add repository**。
-4. 输入 `GitHub用户名/仓库名` 或完整 HTTPS 地址。
-5. 添加后进入 **Apps**，找到 **Lysview 2.1.0-cd4** 并安装。
-6. 安装完成后重启车机，或按车机提示重新进入应用列表。
+4. 优先输入最短地址：`csco11094995/lysview-chengdu-homebrew`。
+5. 如果车机不识别短地址，再输入完整仓库地址：`https://github.com/csco11094995/lysview-chengdu-homebrew`；也可直接粘贴上面的 `spappstore.json` raw 地址。
+6. 添加后进入 **Apps**，找到 **Lysview 2.1.0-cd4** 并安装。
+7. 安装完成后重启车机，或按车机提示重新进入应用列表。
 
-国内网络访问 GitHub 可能不稳定；若车机无法访问 GitHub，需要把同一目录发布到车机可访问的其他 HTTPS 静态托管，或改用 U 盘 VBF。
+国内网络访问 `raw.githubusercontent.com` 可能不稳定；若车机无法访问 GitHub，需要把同一目录发布到车机可访问的其他 HTTPS 静态托管，或改用 U 盘 VBF。
 
 ### 5.3 与旧版/官方源共存
 
