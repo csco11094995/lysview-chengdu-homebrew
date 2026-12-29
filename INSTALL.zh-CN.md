@@ -1,240 +1,188 @@
-# Lysview v2.1.0 成都油价 + 简体中文界面自用包说明
+# Lysview v2.1.0-cd4 成都油价 + 简体中文 + 国内网页入口说明
 
 生成时间：2026-12-30
 
 ## 1. 当前版本
 
-当前推荐版本为 **`2.1.0-cd3`**：
+推荐版本：**`2.1.0-cd4`**
 
-- 应用版本：`2.1.0-cd3`
-- `ApplicationVersion`：`17`
-- 包 ID：`0x000000B9`
+- 应用版本：`2.1.0-cd4`
+- `ApplicationVersion` / Homebrew `versionCode`：`18`
+- PackageID：`0x000000B9`
 - 适用 IHU：`3.2`
-- 应用显示名：中文系统下为 **“Lysview 中文自用版”**；Homebrew 索引名仍保留 `Lysview`，避免同 ID/同名源识别混乱。
-- 未修改 `Auto.exe`，内嵌 Android Auto+ 仍为 **3.1.0**，不是官方独立的 3.6.0。
+- 中文系统应用名：`Lysview 中文自用版`
+- 内嵌 Android Auto+：仍为 **3.1.0**，未升级到官方独立的 3.6.0。
 
-`cd3` 在 `cd2` 的成都油价页基础上，增加了简体中文界面和内置中文字体。
+## 2. cd4 修复和调整
 
-## 2. 本次完成的功能
+### 2.1 中文排版复查
 
-### 2.1 成都油价页
+已在电脑端按 768×1024 车机分辨率离屏渲染并复查首页、油价、天气、城市、设置四个标签、车辆、游戏、Android Auto 和浏览器页。
 
-1. 原英国油站列表替换为成都油价卡片：92#、95#、98#、0# 柴油。
-2. 在线读取 `https://www.qiyoujiage.cn/sichuan/chengdu/`，失败时自动尝试 `http://`。
-3. 内置 2026-12-25 页面价格作为离线兜底：
-   - 92#：7.89 元/升
-   - 95#：8.43 元/升
-   - 98#：9.63 元/升
-   - 0# 柴油：7.50 元/升
-   - 页面显示下轮调价时间：2027-01-04。
-4. 已把 `Lysview.exe` 中原第 3 个站点 `storelocator.asda.com` 等长替换为 `www.qiyoujiage.cn`，用于通过车机原生网络框架的域名注册限制。
-5. 已停用旧英国油价任务，避免继续请求英国油站接口；天气模块使用的第 1、2 个站点未改。
+修复内容：
 
-价格口径：四川发改委公布的是**最高零售价格**，加油站可在不超过最高零售价的范围内自主优惠；本页面不是每个加油站的实时挂牌价或优惠价。
+1. 首页中文日期左移并允许省略，不再与左侧时钟重叠。
+2. 天气每日预报重新排列日期、图标、天气、降水概率和温度，避免文字重叠。
+3. 油价状态行显式左对齐、自动换行，并在字体加载完成前使用 `WenQuanYi Micro Hei` 家族名，避免字距异常。
+4. 天气小时预报增加“时”，例如 `04时`。
+5. 城市页提示缩短为“支持拼音（如 chengdu）或英文城市名。”，减少换行孤字。
 
-油价数据以后主要靠车机联网自动刷新，不需要每次插 U 盘更新价格。只有修改界面、解析规则或程序文件时，才需要重新安装整个应用包。
+### 2.2 油价网络授权等待
 
-### 2.2 简体中文界面
+cd3 的油价页固定等待 2.2 秒后发请求，可能在车机原生站点注册尚未完成时失败。cd4 改为复用 `Online.qml` 的站点任务队列：
 
-已翻译主要可见界面，包括：
+1. 油价页以最高优先级请求第 3 个站点 `www.qiyoujiage.cn`。
+2. 等待原生网络层把 `granted` 更新为 `3`。
+3. `granted=3` 后才发送 HTTPS 请求。
+4. 单次尝试 12 秒超时；HTTPS 失败后再尝试 HTTP。
+5. 页面任务结束且没有其他任务时，通知原生层释放站点注册。
+6. 若油价请求打断后台天气任务，只取消该任务，不把天气标记为长期失败；进入天气页后会重新请求。
 
-- 主页、设置页、底部标签和首页快捷应用；
-- 成都油价页、天气页、城市选择页；
-- CarPlay / Android Auto 状态与提示；
-- 车门、车窗、轮胎、续航、油耗等车辆状态；
-- 浏览器基础提示、键盘按钮、主题颜色和设置项；
-- 日期改为“2026年12月30日 周三”这类中文格式；
-- 天气风速单位改为 `km/h`，天气描述改为中文。
+电脑端离屏测试已成功解析实时页面：92# 7.89、95# 8.43、98# 9.63、0# 柴油 7.50 元/升，页面更新日期为 2026-12-25，下轮调价为 2027-01-04。该价格是四川最高零售价采集值，不是每个油站的实时优惠挂牌价。
 
-保留英文的内容主要是品牌名和技术标识：`CarPlay`、`Android Auto`、`iPhone`、`Lysview`、`Open-Meteo.com`、URL、单位符号以及部分车机/系统原生弹窗。
+### 2.3 新闻、百科和浏览器入口
 
-### 2.3 内置中文字体
+- 首页“新闻”：改为今日头条移动版 `https://m.toutiao.com/`。
+- 首页“维基百科”：改为百度百科 `https://baike.baidu.com/`。
+- 浏览器地址栏搜索：改为百度移动搜索 `https://m.baidu.com/s?word=...`。
+- 浏览器起始页提供：
+  - 百度搜索：`https://m.baidu.com/`
+  - 今日头条：`https://m.toutiao.com/`
+  - 百度百科：`https://baike.baidu.com/`
+  - 新浪新闻轻量备用页：`https://news.sina.cn/`
 
-已把开源文泉驿微米黑字体打包进 QML：
+### 2.4 为什么没有直接替换成“国内最小浏览器”
 
-```text
-qml/fonts/WQYMicroHei.ttf
-大小：4,626,376 字节
-内部字体家族名：WenQuanYi Micro Hei
-```
+车机环境是 Windows CE ARM，Lysview 的浏览器入口由 `Web.exe` 和车机自带 Qt WebKit 5.1 旧内核组成，并通过共享内存、触摸命令和车机网络注册与主程序通信。QQ 浏览器、UC 浏览器、夸克、百度浏览器等现代国内浏览器没有可直接替换的 Windows CE ARM 车机版本；即使找到第三方 Windows CE 浏览器，也不能直接接入 Lysview 的画面、触摸和网络注册协议。
 
-同时保留字体许可证文件：
-
-```text
-qml/fonts/LICENSE_Apache2.txt
-qml/fonts/LICENSE_GPLv3.txt
-qml/fonts/README.txt
-```
-
-实现方式：
-
-1. `Theme.qml` 提供统一的 `fontFamily`；
-2. `main.qml` 通过 `FontLoader` 加载 `WQYMicroHei.ttf`；
-3. 字体加载完成后把家族名应用到全部 69 个 `Text` 元素；
-4. 已检查 QML 中出现的全部非 ASCII 字符，字体缺字数量为 **0**。
-
-选择完整字体而不是子集字体，是为了支持城市搜索返回的任意中文地名。代价是安装包增大约 4.4 MB。
-
-### 2.4 城市选择的中文可用性
-
-车机内自带的 Lysview 键盘仍是 QWERTY 英文键盘，**没有内置中文输入法**。因此城市搜索建议：
-
-- 直接输入拼音，例如 `chengdu`、`beijing`、`shanghai`；
-- 或输入英文城市名；
-- 搜索接口已改为 `language=zh`，返回结果会显示中文城市名。
-
-另外做了两个成都本地化便利处理：
-
-1. 未保存城市时，天气页默认使用成都坐标 `30.66667, 104.06667`；
-2. 城市选择页增加“直接选择成都”按钮，可跳过键盘输入。
+因此本版采用现实可行方案：**保留车机浏览器内核，替换起始页、搜索、新闻和百科入口为国内可访问页面**，并加入服务端渲染较重、旧内核兼容性通常更好的新浪新闻作为备用。旧 WebKit 对现代网页的 JavaScript、CSS 和 TLS 仍可能不兼容，这是车机硬件/系统年代决定的限制。
 
 ## 3. 电脑端校验结果
 
-已完成以下电脑端检查：
+cd4 已完成：
 
-- 全部 QML 文件通过 `qmllint 6.12.1` 语法检查，无 `[syntax]` 错误；
-- 使用 PySide6 离屏 QML 引擎实际加载 `main.qml`，组件状态为 `Ready`，无 QML 组件错误；
-- Qt 字体数据库可成功加载 `WQYMicroHei.ttf`，家族名为 `WenQuanYi Micro Hei`；
-- QML 非 ASCII 字符字体覆盖检查：缺字 0 个；
-- 重新请求成都油价网页成功，Node 执行包内解析函数得到 92# 7.89、95# 8.43、98# 9.63、0# 7.50；
-- `repo-tool.py check` 对 Homebrew 自定义源输出 `all good`；
-- ZIP 完整性测试通过，索引中的大小和 SHA256 与包文件一致；
-- ZIP 内没有 `._*` AppleDouble 文件或 `.DS_Store`；
-- DG VBF 解包验证通过，包含字体、`ApplicationVersion=17` 和 `v2.1.0-cd3`；
-- VBF 打包脚本输出 `checksums, offsets and sizes all agree`。
+- 全部 QML 通过 `qmllint 6.12.1` 语法检查，无语法错误；剩余提示主要是旧代码的未限定 ID 和类型推断警告。
+- PySide6 离屏 QML 引擎实际加载 `main.qml`，成功渲染 12 张页面截图。
+- 油价页通过新的 `Online.fetchPriority` 队列完成实时 HTTPS 读取和 HTML 解析。
+- 天气页在油价任务取消后可重新获取数据，每日预报布局无重叠。
+- 百度、今日头条、百度百科、新浪新闻和百度移动首页均使用包内 `ca.pem` 测试 HTTPS 可达。
+- Homebrew 源通过 `repo-tool.py check`：`all good`。
+- Homebrew ZIP 完整性测试通过，索引大小和 SHA256 与包文件一致。
+- ZIP 内没有 `._*` AppleDouble 文件或 `.DS_Store`。
+- DG/ZZ VBF 解包成功，均包含 `ApplicationVersion=18`、`BuildVersion=v2.1.0-cd4`、油价页、浏览器入口和中文字体；DG/ZZ 解包后的应用载荷一致，仅 VBF 版本字母和头信息不同。
+- VBF 打包工具输出 `checksums, offsets and sizes all agree`。
 
-这些检查只证明包结构、语法、字体覆盖、哈希、解析逻辑和打包结果正确。**尚未进行实车测试**。车机旧版 Qt/Windows CE 对 TTF 异步加载、中文渲染、触摸布局、网络授权、TLS 和重启稳定性仍需在停车状态下验证。
+以上是电脑端结构、语法、网络和打包校验，**不等于实车验证**。车机 Qt 5.11/Windows CE 的字体渲染、触摸、TLS、网络授权、音频、CarPlay/Android Auto、重启稳定性和驾驶屏输出仍需实车确认。
 
-## 4. 文件清单与校验值
+## 4. 文件和 SHA256
 
-### 4.1 Homebrew 包
-
-```text
-0x000000B9-2.1.0-cd3.zip
-大小：4,195,567 字节
-SHA256：4246bc102ce54aff06d95b98466af11fc314785aeb9cc607b2a603fc8134175b
-```
-
-### 4.2 Homebrew 自定义源目录
+### Homebrew 包
 
 ```text
-lysview-chengdu-homebrew/
-├── spappstore.json
-├── README.md
-├── INSTALL.zh-CN.md
-├── images/0x000000B9.png
-└── packages/0x000000B9-2.1.0-cd3.zip
+0x000000B9-2.1.0-cd4.zip
+大小：4,195,756 字节
+SHA256：bce4a4097c8b1a10169521f14755a9ae88bd55cd4fb1b7b3f37e48b9f51532ba
 ```
 
-源索引版本：`2.1.0-cd3`，`versionCode=17`，`discoverable=false`。
-
-### 4.3 U 盘备用 VBF
+### U 盘备用 VBF
 
 ```text
-Lysview_v2.1.0-cd3-DG.vbf
-大小：5,495,254 字节
-SHA256：c8581a4c128f2c23663417fa54de13b1a0e8db707bfb257153dd6982c3e4fd89
+Lysview_v2.1.0-cd4-DG.vbf
+大小：5,495,311 字节
+SHA256：7f0bbf147cc8162e9bf0bf42d8a6f37676c799e3254a03b8563f66ef244c45c5
 
-Lysview_v2.1.0-cd3-ZZ.vbf
-大小：5,495,254 字节
-SHA256：e546536416b0a2029d7e977517899ee78838aeb7ece5b217f0f9b71a88c74a53
+Lysview_v2.1.0-cd4-ZZ.vbf
+大小：5,495,311 字节
+SHA256：c99401da745b0e7aa651d61390533515cfa15ac040820425af95c6ba77ac9777
 ```
 
-两个 VBF 内容相同，只有 VBF 部署版本字母不同：
+DG 与 ZZ 不要同时放在同一个 U 盘根目录。车上当前 Homebrew/Gracenote 部件为 `31667039/DF`，若没有装过更高 Lysview 版本，优先试 DG；若车机提示“已安装更新版本”，再换 ZZ。
 
-- `DG`：适用于车上 `31667039` 部件最高版本为 `DF`、且没有装过更高版本的情况。
-- `ZZ`：最高版本号，适合不确定车上是否有 `FA` 或更高版本时使用；缺点是以后普通字母版本的 USB VBF 可能被判定为更低版本。
-
-## 5. 方式一：Homebrew 自定义源安装（推荐先试）
-
-Homebrew 不能从 Mac 的本地文件夹直接安装；自定义源必须放在车机可访问的 **HTTPS** 地址上。普通 `http://` 地址会被 Homebrew 拒绝。
+## 5. 方式一：Homebrew 自定义源安装（推荐）
 
 ### 5.1 发布源
 
-1. 把 `lysview-chengdu-homebrew` 文件夹**里面的全部内容**上传到 GitHub 公开仓库、GitHub Pages、Cloudflare Pages 或其他 HTTPS 静态托管。
-2. 确保仓库/目录根层直接能看到：
+1. 将 `lysview-chengdu-homebrew` 文件夹**里面的全部内容**发布到公开 HTTPS 仓库。
+2. 仓库根目录必须直接看到：
 
 ```text
 spappstore.json
 packages/
 images/
+screenshots/
 README.md
+INSTALL.zh-CN.md
 ```
 
-不要在外层再套一层 `lysview-chengdu-homebrew` 文件夹，否则车机会找不到 `spappstore.json`。
+不要在外层再套一层同名文件夹，否则车机可能找不到 `spappstore.json`。
 
 ### 5.2 车机添加源
 
-1. 车机打开 **Homebrew**。
+1. 车机打开 Homebrew。
 2. 进入 **Repositories**。
 3. 点 **Add repository**。
-4. 输入 `用户名/仓库名`，或完整 HTTPS 文件夹地址。
-5. 添加后进入 **Apps**，找到 **Lysview**，点 **Install**。
+4. 输入 `GitHub用户名/仓库名` 或完整 HTTPS 地址。
+5. 添加后进入 **Apps**，找到 **Lysview 2.1.0-cd4** 并安装。
 6. 安装完成后重启车机，或按车机提示重新进入应用列表。
 
-国内网络访问 GitHub 可能不稳定；如果 GitHub 打不开，可把同一目录放到可访问的 HTTPS 静态托管上。
+国内网络访问 GitHub 可能不稳定；若车机无法访问 GitHub，需要把同一目录发布到车机可访问的其他 HTTPS 静态托管，或改用 U 盘 VBF。
 
-### 5.3 与官方源共存
+### 5.3 与旧版/官方源共存
 
-自定义包和官方 `Zephyre195/lysviewv2.0` 都使用：
+本包与官方 Lysview、QwenPlay 共用 PackageID `0x000000B9`，不要同时安装多个同 ID 应用。若 Homebrew 不显示更新：
 
-- PackageID：`0x000000B9`
-- 应用名：`Lysview`
-
-如果车机已经从官方源安装 Lysview，Homebrew 可能不会直接把另一个源的高版本当作更新。处理顺序：
-
-1. 优先在 Homebrew 的 **Installed** 中找到 Lysview，查看是否有“切换仓库/Repository”入口；
-2. 如果没有切换入口，先从 Homebrew 卸载官方 Lysview，再添加自定义源安装；
-3. 如果之前用 U 盘安装过 Lysview，Homebrew 可能不会接管，需要先删除旧 Lysview，或用本次 VBF 覆盖安装。
-
-不要同时安装 QwenPlay，它与 Lysview 共用 `0x000000B9`。
+1. 在 Homebrew 的 Installed 中查看 Lysview 是否属于其他仓库。
+2. 如有“切换仓库/Repository”入口，切换到本自定义源。
+3. 如没有，先卸载旧 Lysview，再添加本源安装。
+4. 若 U 盘安装过 VBF，Homebrew 可能不接管，可优先用 cd4 VBF 覆盖，或先在车机应用管理中卸载旧版。
 
 ## 6. 方式二：U 盘 VBF 备用安装
 
-本次检查时没有检测到名为 `USB` 的 U 盘，因此没有写入、格式化或删除任何 U 盘文件。
+当前电脑未检测到名为 `USB` 的 U 盘；本次没有写入、格式化或删除任何 U 盘文件，也没有操作外挂 NTFS 硬盘。
 
-需要操作时，必须先由你确认：
+需要使用 U 盘时，应先核对设备名、容量和文件系统，再由你确认：
 
-1. U 盘备份好数据，格式化为 **FAT32**。
-2. 只复制一个 VBF 到 U 盘根目录：
-   - 已知车上 Homebrew/Gracenote 部件为 `31667039/DF`，且没装过更高版本：用 `Lysview_v2.1.0-cd3-DG.vbf`；
-   - 不确定或可能装过更高版本：用 `Lysview_v2.1.0-cd3-ZZ.vbf`。
-3. 不要同时放 `DG` 和 `ZZ` 两个同部件号 VBF。
-4. 安全推出 U 盘，插入车机 USB 口。
-5. 车辆解锁并通电，按车机提示安装；安装过程中不要拔 U 盘或断电。
-6. 安装完成后重启车机。
+1. U 盘备份数据并格式化为 FAT32；不要整盘格式化带有隐藏分区的旧 U 盘。
+2. 只复制一个 cd4 VBF 到 U 盘根目录，不要同时放 DG 和 ZZ。
+3. 安全推出 U 盘，插入车机 USB 口。
+4. 车辆解锁并通电，按提示安装；过程中不要拔 U 盘或断电。
+5. 安装完成后重启车机。
 
-注意：VBF 仍使用部件号 `31667039`，而该部件号与 Gracenote 数据库相关。安装后重启可能再次出现“Gracenote 更新错误/请联系沃尔沃厂家更新”的提示；若关闭后 Homebrew 和 Lysview 可正常使用，可先观察音乐元数据。若弹窗反复出现或影响音乐信息，需要用官方 Gracenote 修复盘、VIDA 或沃尔沃专修/4S 处理。
+## 7. 已知限制和风险
 
-## 7. 关于 Android Auto+ 3.6.0
+### 7.1 Android Auto+ 3.6.0 未内嵌升级
 
-本次没有完成 Lysview 内嵌 Android Auto+ 3.6.0 升级。
+Lysview 的 `Auto.exe` 是 aaayd Android Auto+ 3.1.0 的深度改造分支，通过共享内存 `LysviewAuto`、事件 `LysviewAutoNews`、`LysviewAutoWork` 与 `Lysview.exe` 交换画面、触摸、状态和日志。官方 Android Auto+ 3.6.0 是独立程序 `AAProdigy.exe`，PackageID `0x000000DA`，没有 Lysview 适配层。直接覆盖 `Auto.exe` 可能无法通信、黑屏或无声音。
 
-Lysview 里的 `Auto.exe` 是 aaayd Android Auto+ 3.1.0 的深度改造分支，通过共享内存 `LysviewAuto`、事件 `LysviewAutoNews`、`LysviewAutoWork` 与 `Lysview.exe` 交换画面、触摸、状态和日志。官方 Android Auto+ 3.6.0 是独立程序 `AAProdigy.exe`，PackageID `0x000000DA`，没有 Lysview 的共享内存适配层。
+### 7.2 Gracenote 提示
 
-直接用 3.6.0 的 `AAProdigy.exe` 覆盖 `Auto.exe` 大概率无法通信，甚至导致 Lysview 启动失败、黑屏或无声音。真正升级需要移植 `host.c/link.h` 适配层，并用 Windows CE ARM/Zig 工具链编译和实车调试。
+VBF 仍使用部件号 `31667039`，该部件号与 Gracenote 数据库相关。重启后可能再次提示“Gracenote 更新错误/请联系沃尔沃厂家更新”。关闭弹窗后若 Homebrew 和 Lysview 可正常使用，可先观察音乐元数据；若反复出现或影响音乐信息，需要官方 Gracenote 修复盘、VIDA 或沃尔沃专修/4S 处理。官方中国区/澳洲区 Gracenote 包为 `31667039AA`，版本低于车上 `DF`，不建议盲目刷入。
 
-如果只需要独立使用官方 Android Auto+ 3.6.0，可在 Homebrew 添加官方源 `aaayd/SPAppstore-Repo` 后安装；但它不能与 Lysview、CarPlay Full、Phone View 等同时运行。
+### 7.3 驾驶屏地图投屏
+
+本包不包含驾驶屏地图投屏解锁。车辆为 4S 升级的 12.3 英寸 IDM/DIM 驾驶屏，已确认开通地图投屏后可投到驾驶屏；该功能仍需原厂/诊断仪授权或已验证的第三方方案，不能由本次油价和界面改造开启。
 
 ## 8. 实车测试清单
 
 1. 停车、拉手刹后操作，不要在行驶中测试。
 2. 在 Homebrew 信息页确认 IHU 为 `3.2`。
 3. 车机连接可访问互联网的手机热点。
-4. 打开 Lysview，确认中文没有方框、按钮没有明显截断。
-5. 进入“成都油价”，等待约 2–4 秒；若显示“在线更新成功”，说明网络授权、TLS/HTTP 和解析正常。
-6. 进入天气页，确认默认成都天气或可通过拼音搜索城市。
-7. 测试设置页、车辆页、浏览器、键盘、返回键和主页键。
-8. 分别测试 CarPlay / Android Auto 的连接、声音、触摸和退出。
-9. 重启车机，确认应用仍可打开、油价和城市设置仍保留。
-10. 若中文仍为方框，优先检查车机是否从旧 ZIP/VBF 启动、字体文件是否在 `qml/fonts/` 下，以及 Homebrew 是否实际安装了 `2.1.0-cd3`。
+4. 打开 Lysview，确认中文没有方框、按钮和长文本没有明显截断。
+5. 进入“成都油价”，等待网络授权和读取；成功时显示“在线更新成功”。
+6. 进入天气页，确认默认成都天气、小时和每日预报无重叠。
+7. 打开浏览器起始页，分别测试百度、今日头条、百度百科和新浪新闻；若旧内核打不开，记录具体页面。
+8. 测试设置页、车辆页、城市键盘、返回键和主页键。
+9. 分别测试 CarPlay / Android Auto 的连接、声音、触摸和退出。
+10. 重启车机，确认应用仍可打开、油价和城市设置仍保留，并观察 Gracenote 弹窗是否复发。
 
 ## 9. 参考来源
 
 - Lysview 仓库：<https://github.com/Zephyre195/lysviewv2.0>
-- Homebrew/SPAppstore 自定义源说明：<https://github.com/aaayd/SPAppstore/blob/main/docs/repositories.md>
-- 官方 Android Auto+ 仓库：<https://github.com/aaayd/SPAppstore-Repo>
+- Lystic317 原仓库：<https://github.com/Lystic317/lysviewv2.0>
+- Homebrew/SPAppstore：<https://github.com/aaayd/SPAppstore>
+- Homebrew 自定义源说明：<https://github.com/aaayd/SPAppstore/blob/main/docs/repositories.md>
 - Android Auto+ 源码：<https://github.com/aaayd/SensusAndroidAutoPlus>
 - 成都油价页：<https://www.qiyoujiage.cn/sichuan/chengdu/>
 - 四川省发改委成品油价格通知：<https://fgw.sc.gov.cn/sfgw/tzgg/2026/12/24/23d75da8fdd2421eb1fa1cd4fa31ad2b.shtml>
 - 文泉驿微米黑字体来源：<https://github.com/anthonyfok/fonts-wqy-microhei>
+- Zetakey 嵌入式浏览器说明：<https://zetakey.com/download.php>

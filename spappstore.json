@@ -6,13 +6,13 @@
     {
       "id": "0x000000B9",
       "name": "Lysview",
-      "version": "2.1.0-cd3",
-      "versionCode": 17,
-      "summary": "成都油价+简体中文界面测试版：内置文泉驿微米黑字体；油价、天气、城市选择中文化；基于 Lysview v2.1.0，内嵌 AA+ 3.1.0。",
+      "version": "2.1.0-cd4",
+      "versionCode": 18,
+      "summary": "成都油价+简体中文+国内网页入口；内置中文字体，基于 Lysview v2.1.0，AA+ 3.1.0。",
       "author": "self-use",
-      "url": "packages/0x000000B9-2.1.0-cd3.zip",
-      "size": 4195567,
-      "sha256": "4246bc102ce54aff06d95b98466af11fc314785aeb9cc607b2a603fc8134175b",
+      "url": "packages/0x000000B9-2.1.0-cd4.zip",
+      "size": 4195756,
+      "sha256": "bce4a4097c8b1a10169521f14755a9ae88bd55cd4fb1b7b3f37e48b9f51532ba",
       "ihu": [
         "3.2"
       ],
