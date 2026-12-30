@@ -1,51 +1,51 @@
 # Lysview 成都油价 + 简体中文 + 国内网页入口自用源
 
-自用修改版 Lysview v2.1.0（`2.1.0-cd4`，versionCode `18`），仅用于个人车辆测试，不售卖。
+自用修改版 Lysview v2.1.0，当前推荐 **`2.1.0-cd5`**，Homebrew `versionCode=19`，仅用于个人车辆测试，不售卖。
 
-## 本版内容
+## cd5 更新
 
-- 成都 92#、95#、98#、0# 柴油油价页，在线读取四川成都价格，失败时使用内置价格兜底。
-- 油价请求复用 Homebrew/车机原生站点注册队列：等待 `granted=3` 后再发请求，单次尝试 12 秒超时，结束后释放站点。
-- 主要界面简体中文，内置文泉驿微米黑字体，减少车机缺字方框。
-- 天气默认成都，城市搜索支持拼音，并提供“直接选择成都”。
-- 首页“新闻”改为今日头条移动版，“维基百科”改为百度百科。
-- 浏览器起始页提供百度搜索、今日头条、百度百科和轻量新浪新闻入口。
-- 浏览器仍使用车机自带的旧版 Qt WebKit 引擎；没有可直接替换的国内现代浏览器 Windows CE ARM 安装包。
-- 未升级内嵌 Android Auto+，仍为 3.1.0；官方独立 Android Auto+ 3.6.0 不能直接覆盖 `Auto.exe`。
+- 修复车辆状态页把车速单位 `km/h` 误显示到“平均油耗”行的问题；平均油耗为空时显示“未上报”，不再用车速兜底。
+- 拆分当前油耗、平均油耗、平均车速；疑似 0.1 km/h 原始值会做防错换算，例如 `256` 显示为 `25.6 km/h`。
+- “轮胎”改为“轮胎状态”，避免把状态字节误称为四轮 kPa 胎压；设置 → 车辆页新增原始诊断。
+- 缩短倒车影像结束后恢复 Lysview 全屏的软件等待：摄像头场景防抖由约 1000ms 降到 250ms，轮询由 250ms 提到 40ms，CarPlay 陈旧状态等待由 3000ms 降到 350ms。
+- 保留成都油价、简体中文、国内网页入口和内嵌 AA+ 3.1.0；本版不包含“附近加油站”功能。
+
+> 倒车恢复速度仍受车机 SystemUI、摄像头进程、CarPlay/Android Auto 和车机性能影响；电脑端只完成编译、QML 模拟和状态机验证，真实耗时需实车确认。
 
 ## 截图（电脑端离屏渲染，非车机实拍）
 
-![首页](screenshots/01-home.png)
+![车辆状态页](https://aka.doubaocdn.com/s/BikrPanw8s)
 
-![成都油价](screenshots/02-fuel-chengdu.png)
+![油耗缺失时车速独立显示](https://aka.doubaocdn.com/s/t7VGgSjWL9)
 
-![成都天气](screenshots/03-weather-chengdu.png)
+![车辆原始诊断](https://aka.doubaocdn.com/s/gVbZbKBZJA)
 
-![国内网页入口](screenshots/09-browser-china.png)
+![首页](https://aka.doubaocdn.com/s/6KucMqCxBU)
 
-## 车机安装
+## 车机更新
 
-1. 本源已发布：`csco11094995/lysview-chengdu-homebrew`（公开仓库，`discoverable=false`，需手动添加）。
-2. 车机打开 Homebrew / SPAppstore。
-3. 进入 **Repositories → Add repository**。
-4. 优先输入 `csco11094995/lysview-chengdu-homebrew`；不识别时输入 `https://github.com/csco11094995/lysview-chengdu-homebrew` 或 raw 索引地址。
-5. 在 **Apps** 中安装 **Lysview 2.1.0-cd4**。
+已安装 cd4 时优先在 Homebrew / SPAppstore 中选择 **Update / 更新**，不要先卸载。同 PackageID `0x000000B9`、versionCode 18→19 会被识别为覆盖更新，通常保留 `data` 目录。
 
-如果车机已经安装过同 PackageID 的 Lysview，Homebrew 可能不会自动接管；可先在 Homebrew 的 Installed 中切换源或卸载旧版，再安装本包。U 盘 VBF 是备用方案，详见 `INSTALL.zh-CN.md`。
+1. 车机连接可访问 GitHub 的热点或 Wi-Fi。
+2. 打开 Homebrew → Repositories，确认已添加 `csco11094995/lysview-chengdu-homebrew`。
+3. 回 Apps / Installed 下拉刷新。
+4. 选择 **Lysview 2.1.0-cd5 → Update / 更新**。
+5. 完成后按提示重启 Lysview；界面未变化则重启车机。
 
-## 版本信息
+只有 Homebrew 不显示更新、下载/校验反复失败、同 ID 来源冲突或 Homebrew 不接管 U 盘安装版时，才考虑卸载重装。详细步骤见 `INSTALL.zh-CN.md`。
+
+## 版本校验
 
 - PackageID：`0x000000B9`
-- 版本：`2.1.0-cd4`
-- versionCode：`18`
+- 版本：`2.1.0-cd5`
+- versionCode：`19`
 - 适用 IHU：`3.2`
-- 油价来源：<https://www.qiyoujiage.cn/sichuan/chengdu/>
-- 价格为四川最高零售价采集值，不是单个加油站的实时优惠挂牌价。
+- 大小：4,176,201 字节
+- SHA256：`ae496e8f10daf1a86f8bfa6d3f6f64772e6a2c7611028b868356891a86ae27ec`
 
-## 重要限制
+## 限制
 
-- 本包只做自用测试，尚未完成实车最终验证。
-- 车机是 Windows CE ARM + 旧版 Qt/WebKit 环境，QQ 浏览器、UC 浏览器、夸克等现代国内浏览器没有可直接替换的车机版本。
-- 今日头条、百度百科等现代网页在旧 WebKit 上可能排版异常或无法打开；若遇到，可改用浏览器起始页中的新浪新闻或百度移动版。
-- VBF 仍使用部件号 `31667039`，重启后可能再次出现 Gracenote 更新提示；关闭后若 Homebrew/Lysview 可正常使用，可先观察音乐元数据。
+- 2019 款 S90 智逸大概率为间接式胎压报警，原车可能不提供四轮 kPa；cd5 不伪造胎压。
+- 油耗和平均车速的 0.1 缩放仍需实车仪表对照。
+- 车机为 Windows CE ARM + 旧版 Qt/WebKit，现代网页和浏览器兼容性有限。
 - 本项目与沃尔沃、苹果、百度、今日头条、新浪均无关联。
