@@ -6,13 +6,13 @@
     {
       "id": "0x000000B9",
       "name": "Lysview",
-      "version": "2.1.0-cd4",
-      "versionCode": 18,
-      "summary": "成都油价+简体中文+国内网页入口；内置中文字体，基于 Lysview v2.1.0，AA+ 3.1.0。",
+      "version": "2.1.0-cd5",
+      "versionCode": 19,
+      "summary": "修复油耗/车速显示与轮胎状态，缩短倒车恢复等待；保留成都油价、中文和国内网页入口。",
       "author": "self-use",
-      "url": "packages/0x000000B9-2.1.0-cd4.zip",
-      "size": 4195756,
-      "sha256": "bce4a4097c8b1a10169521f14755a9ae88bd55cd4fb1b7b3f37e48b9f51532ba",
+      "url": "https://aka.doubaocdn.com/s/N2KegRifMR",
+      "size": 4176201,
+      "sha256": "ae496e8f10daf1a86f8bfa6d3f6f64772e6a2c7611028b868356891a86ae27ec",
       "ihu": [
         "3.2"
       ],
