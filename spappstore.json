@@ -6,13 +6,13 @@
     {
       "id": "0x000000B9",
       "name": "Lysview",
-      "version": "2.1.0-cd5.2",
-      "versionCode": 21,
-      "summary": "cd5.2 精修车辆图边缘，对齐续航/油耗数字与单位；修复Qt5.1兼容，保留轮胎、油耗拆分、车门提醒和倒车优化。",
+      "version": "2.1.0-cd5.3",
+      "versionCode": 22,
+      "summary": "cd5.3 接入中国天气网并保留 Open-Meteo 兜底；油耗单位兼容与无数据降级；续航卡布局及右侧车况状态垂直居中；全局 DSEG7 粗体液晶数字；CarPlay 恢复保守增强。",
       "author": "self-use",
-      "url": "packages/0x000000B9-2.1.0-cd5.2.zip",
-      "size": 4800262,
-      "sha256": "7694884565a5708b36a8e5d0da9e3c9b97af37d03988a8121e4f4987025c3f56",
+      "url": "packages/0x000000B9-2.1.0-cd5.3.zip",
+      "size": 4809648,
+      "sha256": "ee605e266fa2edb001f3825434885046b58b5f30769921979afaba1e4e87fb3d",
       "ihu": [
         "3.2"
       ],
