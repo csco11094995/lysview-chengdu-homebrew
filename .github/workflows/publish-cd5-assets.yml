@@ -1,68 +1,54 @@
-name: Publish cd5.2 binary assets
+name: Validate release index
 
 on:
   push:
     branches: [main]
     paths:
+      - 'spappstore.json'
       - '.github/workflows/publish-cd5-assets.yml'
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  publish-cd52:
+  validate-release-index:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Download and verify cd5.2 package
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p packages
-
-          curl -fL --retry 4 --retry-delay 2 --connect-timeout 20 \
-            -o packages/0x000000B9-2.1.0-cd5.2.zip \
-            "https://aka.doubaocdn.com/s/xaNl45JlG5"
-          test "$(stat -c%s packages/0x000000B9-2.1.0-cd5.2.zip)" = "4800262"
-          printf '%s  %s\n' \
-            "7694884565a5708b36a8e5d0da9e3c9b97af37d03988a8121e4f4987025c3f56" \
-            "packages/0x000000B9-2.1.0-cd5.2.zip" | sha256sum -c -
-
-      - name: Point index at the committed GitHub package
+      - name: Validate release metadata
         shell: bash
         run: |
           python3 - <<'PY'
+          import hashlib
           import json
-          from pathlib import Path
-          path = Path("spappstore.json")
-          data = json.loads(path.read_text(encoding="utf-8"))
-          app = data["apps"][0]
-          assert app["id"] == "0x000000B9"
-          app.update({
-              "version": "2.1.0-cd5.2",
-              "versionCode": 21,
-              "url": "packages/0x000000B9-2.1.0-cd5.2.zip",
-              "size": 4800262,
-              "sha256": "7694884565a5708b36a8e5d0da9e3c9b97af37d03988a8121e4f4987025c3f56",
-              "ihu": ["3.2"],
-              "icon": "images/0x000000B9.png",
-          })
-          path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          PY
+          import pathlib
+          import re
 
-      - name: Commit binary assets
-        shell: bash
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add packages/0x000000B9-2.1.0-cd5.2.zip spappstore.json
-          if git diff --cached --quiet; then
-            echo "No asset changes to commit."
-          else
-            git commit -m "Publish cd5.2 package and index [skip ci]"
-            git push origin HEAD:main
-          fi
+          path = pathlib.Path("spappstore.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          assert data.get("format") == 1
+          apps = data.get("apps")
+          assert isinstance(apps, list) and len(apps) == 1
+
+          app = apps[0]
+          assert app["id"] == "0x000000B9"
+          assert app["version"] == "2.1.0-cd5.2"
+          assert app["versionCode"] == 21
+          assert app["ihu"] == ["3.2"]
+          assert isinstance(app["size"], int) and app["size"] > 0
+          assert re.fullmatch(r"[0-9a-f]{64}", app["sha256"])
+          assert app["url"].startswith(("https://", "packages/"))
+
+          if app["url"].startswith("packages/"):
+              package = pathlib.Path(app["url"])
+              assert package.is_file(), f"missing package: {package}"
+              assert package.stat().st_size == app["size"]
+              digest = hashlib.sha256(package.read_bytes()).hexdigest()
+              assert digest == app["sha256"]
+
+          print(f"release index valid: {app['version']} ({app['versionCode']}), {app['size']} bytes")
+          PY
