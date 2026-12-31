@@ -36,8 +36,8 @@ jobs:
 
           app = apps[0]
           assert app["id"] == "0x000000B9"
-          assert app["version"] == "2.1.0-cd5.2"
-          assert app["versionCode"] == 21
+          assert app["version"] == "2.1.0-cd5.3"
+          assert app["versionCode"] == 22
           assert app["ihu"] == ["3.2"]
           assert isinstance(app["size"], int) and app["size"] > 0
           assert re.fullmatch(r"[0-9a-f]{64}", app["sha256"])
