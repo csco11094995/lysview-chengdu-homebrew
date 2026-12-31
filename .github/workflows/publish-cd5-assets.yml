@@ -1,4 +1,4 @@
-name: Publish cd5 binary assets
+name: Publish cd5.2 binary assets
 
 on:
   push:
@@ -11,58 +11,26 @@ permissions:
   contents: write
 
 jobs:
-  publish-cd5:
+  publish-cd52:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Download and verify cd5 package and screenshots
+      - name: Download and verify cd5.2 package
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p packages screenshots
+          mkdir -p packages
 
           curl -fL --retry 4 --retry-delay 2 --connect-timeout 20 \
-            -o packages/0x000000B9-2.1.0-cd5.zip \
-            "https://aka.doubaocdn.com/s/N2KegRifMR"
-          test "$(stat -c%s packages/0x000000B9-2.1.0-cd5.zip)" = "4176201"
+            -o packages/0x000000B9-2.1.0-cd5.2.zip \
+            "https://aka.doubaocdn.com/s/xaNl45JlG5"
+          test "$(stat -c%s packages/0x000000B9-2.1.0-cd5.2.zip)" = "4800262"
           printf '%s  %s\n' \
-            "ae496e8f10daf1a86f8bfa6d3f6f64772e6a2c7611028b868356891a86ae27ec" \
-            "packages/0x000000B9-2.1.0-cd5.zip" | sha256sum -c -
-
-          curl -fL --retry 4 --retry-delay 2 --connect-timeout 20 \
-            -o screenshots/cd5-car-status.png \
-            "https://aka.doubaocdn.com/s/BikrPanw8s"
-          test "$(stat -c%s screenshots/cd5-car-status.png)" = "379166"
-          printf '%s  %s\n' \
-            "3e0f91aa68c22e7fd7ac03d24d994e7056f05938d0c2f7f82c5bddb643c19fb2" \
-            "screenshots/cd5-car-status.png" | sha256sum -c -
-
-          curl -fL --retry 4 --retry-delay 2 --connect-timeout 20 \
-            -o screenshots/cd5-car-fuel-empty.png \
-            "https://aka.doubaocdn.com/s/t7VGgSjWL9"
-          test "$(stat -c%s screenshots/cd5-car-fuel-empty.png)" = "376602"
-          printf '%s  %s\n' \
-            "733a4e943a7ed735211e7ca37713a9743b46cf0af231adf13ddf4829eb75315e" \
-            "screenshots/cd5-car-fuel-empty.png" | sha256sum -c -
-
-          curl -fL --retry 4 --retry-delay 2 --connect-timeout 20 \
-            -o screenshots/cd5-car-diagnostics.png \
-            "https://aka.doubaocdn.com/s/gVbZbKBZJA"
-          test "$(stat -c%s screenshots/cd5-car-diagnostics.png)" = "72424"
-          printf '%s  %s\n' \
-            "eb012ef5510b4dde4ba53ef192472fcae7626ae366c08ee67c60f55d54eddc2f" \
-            "screenshots/cd5-car-diagnostics.png" | sha256sum -c -
-
-          curl -fL --retry 4 --retry-delay 2 --connect-timeout 20 \
-            -o screenshots/cd5-home.png \
-            "https://aka.doubaocdn.com/s/6KucMqCxBU"
-          test "$(stat -c%s screenshots/cd5-home.png)" = "436362"
-          printf '%s  %s\n' \
-            "224acc410b1c2d7836635173707340a553ff4c23177a16fd9b8d33e5c4bacce4" \
-            "screenshots/cd5-home.png" | sha256sum -c -
+            "7694884565a5708b36a8e5d0da9e3c9b97af37d03988a8121e4f4987025c3f56" \
+            "packages/0x000000B9-2.1.0-cd5.2.zip" | sha256sum -c -
 
       - name: Point index at the committed GitHub package
         shell: bash
@@ -75,11 +43,11 @@ jobs:
           app = data["apps"][0]
           assert app["id"] == "0x000000B9"
           app.update({
-              "version": "2.1.0-cd5",
-              "versionCode": 19,
-              "url": "packages/0x000000B9-2.1.0-cd5.zip",
-              "size": 4176201,
-              "sha256": "ae496e8f10daf1a86f8bfa6d3f6f64772e6a2c7611028b868356891a86ae27ec",
+              "version": "2.1.0-cd5.2",
+              "versionCode": 21,
+              "url": "packages/0x000000B9-2.1.0-cd5.2.zip",
+              "size": 4800262,
+              "sha256": "7694884565a5708b36a8e5d0da9e3c9b97af37d03988a8121e4f4987025c3f56",
               "ihu": ["3.2"],
               "icon": "images/0x000000B9.png",
           })
@@ -91,15 +59,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add packages/0x000000B9-2.1.0-cd5.zip \
-            screenshots/cd5-car-status.png \
-            screenshots/cd5-car-fuel-empty.png \
-            screenshots/cd5-car-diagnostics.png \
-            screenshots/cd5-home.png \
-            spappstore.json
+          git add packages/0x000000B9-2.1.0-cd5.2.zip spappstore.json
           if git diff --cached --quiet; then
             echo "No asset changes to commit."
           else
-            git commit -m "Publish cd5 package and screenshots [skip ci]"
+            git commit -m "Publish cd5.2 package and index [skip ci]"
             git push origin HEAD:main
           fi
