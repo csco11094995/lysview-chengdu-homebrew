@@ -6,13 +6,13 @@
     {
       "id": "0x000000B9",
       "name": "Lysview",
-      "version": "2.1.0-cd5",
-      "versionCode": 19,
-      "summary": "修复油耗/车速显示与轮胎状态，缩短倒车恢复等待；保留成都油价、中文和国内网页入口。",
+      "version": "2.1.0-cd5.2",
+      "versionCode": 21,
+      "summary": "cd5.2 精修车辆图边缘，对齐续航/油耗数字与单位；修复Qt5.1兼容，保留轮胎、油耗拆分、车门提醒和倒车优化。",
       "author": "self-use",
-      "url": "https://aka.doubaocdn.com/s/N2KegRifMR",
-      "size": 4176201,
-      "sha256": "ae496e8f10daf1a86f8bfa6d3f6f64772e6a2c7611028b868356891a86ae27ec",
+      "url": "https://aka.doubaocdn.com/s/xaNl45JlG5",
+      "size": 4800262,
+      "sha256": "7694884565a5708b36a8e5d0da9e3c9b97af37d03988a8121e4f4987025c3f56",
       "ihu": [
         "3.2"
       ],
