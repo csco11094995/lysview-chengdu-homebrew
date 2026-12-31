@@ -45,7 +45,8 @@
 - 适用 IHU：`3.2`
 - 大小：4,800,262 字节
 - SHA256：`7694884565a5708b36a8e5d0da9e3c9b97af37d03988a8121e4f4987025c3f56`
-- 下载：<https://aka.doubaocdn.com/s/xaNl45JlG5>
+- 下载（GitHub 源内托管）：<https://raw.githubusercontent.com/csco11094995/lysview-chengdu-homebrew/main/packages/0x000000B9-2.1.0-cd5.2.zip>
+- 索引中的下载地址为相对路径 `packages/0x000000B9-2.1.0-cd5.2.zip`，与 cd4 的可安装方式一致。
 
 ## 限制
 

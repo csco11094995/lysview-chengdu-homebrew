@@ -8,7 +8,8 @@
 - 适用 IHU：`3.2`
 - 包大小：4,800,262 字节
 - SHA256：`7694884565a5708b36a8e5d0da9e3c9b97af37d03988a8121e4f4987025c3f56`
-- 下载地址：<https://aka.doubaocdn.com/s/xaNl45JlG5>
+- 下载地址（GitHub 源内托管）：<https://raw.githubusercontent.com/csco11094995/lysview-chengdu-homebrew/main/packages/0x000000B9-2.1.0-cd5.2.zip>
+- 索引下载地址：`packages/0x000000B9-2.1.0-cd5.2.zip`（相对仓库索引，与 cd4 相同）
 - 仓库索引：<https://raw.githubusercontent.com/csco11094995/lysview-chengdu-homebrew/main/spappstore.json>
 
 同 PackageID 且 versionCode 从 18/19 升到 21，Homebrew / SPAppstore 应识别为 **Update（更新）**。更新通常保留应用旁边的 `data` 文件夹，城市、学习基线和本地设置不需要重新配置；不要先卸载。
@@ -16,7 +17,7 @@
 ## 2. 车机在线更新步骤
 
 1. 车辆解锁通电，挂 P 挡、拉手刹，在停车状态操作。
-2. 车机连接可访问 GitHub 的手机热点或 Wi-Fi。
+2. 车机连接可访问 GitHub 的手机热点或 Wi-Fi。若手机用移动流量能打开下载链接、但车机报 `name lookup: no answer, error -2`，这是车机/热点侧 DNS 解析失败，不是 ZIP 损坏；可切换另一个手机热点、关闭热点上的 VPN/代理，或更换运营商热点后重试。
 3. 打开 **Homebrew / SPAppstore**。
 4. 进入 **Repositories / 仓库**，确认已有：
 
@@ -84,7 +85,7 @@ https://raw.githubusercontent.com/csco11094995/lysview-chengdu-homebrew/main/spa
   - 当前油耗数字与单位基线坐标均为 `856.44`。
 - 车门横幅展开、收起、30 秒重复、点击进入车辆页、关门隐藏、多门/后备箱命名等回归测试通过。
 - `qmllint` 退出码为 0；剩余提示主要是旧代码动态上下文属性和历史 `var` 作用域警告。
-- 上传后的下载地址已重新下载校验，文件大小和 SHA256 与本地最终 ZIP 一致。
+- GitHub `packages/` 中的 ZIP 已重新下载校验，文件大小和 SHA256 与本地最终 ZIP 一致；索引已改为 GitHub 源内相对地址。
 
 以上是电脑端模拟、解包和结构校验，不等于实车验证。油耗/平均车速的 0.1 缩放、轮胎字节含义、倒车恢复耗时、车门横幅在车机 Qt 5.1 上的渲染和性能，仍需在停车状态下实车观察。
 
