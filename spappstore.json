@@ -6,13 +6,13 @@
     {
       "id": "0x000000B9",
       "name": "Lysview",
-      "version": "2.1.0-cd5.3",
-      "versionCode": 22,
-      "summary": "cd5.3 接入中国天气网并保留 Open-Meteo 兜底；油耗单位兼容与无数据降级；续航卡布局及右侧车况状态垂直居中；全局 DSEG7 粗体液晶数字；CarPlay 恢复保守增强。",
+      "version": "2.1.0-cd5.4",
+      "versionCode": 23,
+      "summary": "cd5.4 实车全屏布局适配：天气胶囊紧凑磨玻璃并避开车顶，油耗数字与标题光学左对齐；国内天气镜像优先、失败原因可见；设置页不再遮挡 Android Auto；保留 CarPlay 保守恢复。",
       "author": "self-use",
-      "url": "packages/0x000000B9-2.1.0-cd5.3.zip",
-      "size": 4809648,
-      "sha256": "ee605e266fa2edb001f3825434885046b58b5f30769921979afaba1e4e87fb3d",
+      "url": "packages/0x000000B9-2.1.0-cd5.4.zip",
+      "size": 4811939,
+      "sha256": "4f798bf005d5b970550c79debeb097ba0780057c25ce407b55209e8b751010c4",
       "ihu": [
         "3.2"
       ],
